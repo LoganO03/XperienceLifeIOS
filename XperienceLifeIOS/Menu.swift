@@ -27,8 +27,9 @@ struct Menu: View {
                     
                 }
             }
-            .navigationBarBackButtonHidden(true)
+            
         }
+        .navigationBarBackButtonHidden(true)
     }
 }
 
