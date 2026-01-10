@@ -1,17 +1,12 @@
-//
-//  XperienceLifeIOSApp.swift
-//  XperienceLifeIOS
-//
-//  Created by Logan O'Roark on 10/21/25.
-//
-
 import SwiftUI
 
 @main
 struct XperienceLifeIOSApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+
     var body: some Scene {
         WindowGroup {
-            Start()
+            Start()   // your root view
         }
     }
 }

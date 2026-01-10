@@ -1,42 +1,3 @@
-//
-//  Menu.swift
-//  XperienceLifeIOS
-//
-//  Created by Logan O'Roark on 10/22/25.
-//
-/*
-import SwiftUI
-
-struct Menu: View {
-    var body: some View {
-        NavigationView {
-            VStack{
-                NavigationLink(destination: TrackerMenu()){
-                    Text("Tracker")
-                }
-                NavigationLink(destination: GoalMenu()){
-                    Text("Goal")
-                }
-                NavigationLink(destination: StatMenu()){
-                    Text("Stats")
-                }
-                Button("Customize Player"){
-                    
-                }
-                Button("Item Select"){
-                    
-                }
-            }
-            
-        }
-        .navigationBarBackButtonHidden(true)
-    }
-}
-
-#Preview{
-    Menu()
-}
-*/
 import SwiftUI
 
 // MARK: - App Colors
@@ -55,10 +16,62 @@ extension Color {
     )
 }
 
+
 // MARK: - Main Menu View
 
 struct Menu: View {
+    @AppStorage("statHealth")    private var statHealth = 1
+    @AppStorage("statStamina")   private var statStamina = 1
+    @AppStorage("statStrength")  private var statStrength = 1
+    @AppStorage("statMagic")     private var statMagic = 1
+    @AppStorage("statIntellect") private var statIntellect = 1
+
+    // Skin
+    @AppStorage("skinR") private var skinR: Double = 1.0
+    @AppStorage("skinG") private var skinG: Double = 0.86
+    @AppStorage("skinB") private var skinB: Double = 0.72
+    private var skinColor: Color { Color(red: skinR, green: skinG, blue: skinB) }
+
+    // Eyes
+    @AppStorage("eyeR") private var eyeR: Double = 0.2
+    @AppStorage("eyeG") private var eyeG: Double = 0.5
+    @AppStorage("eyeB") private var eyeB: Double = 0.8
+    private var eyeColor: Color { Color(red: eyeR, green: eyeG, blue: eyeB) }
+
+    // Hair
+    @AppStorage("hairR") private var hairR: Double = 0.1
+    @AppStorage("hairG") private var hairG: Double = 0.05
+    @AppStorage("hairB") private var hairB: Double = 0.02
+    private var hairColor: Color { Color(red: hairR, green: hairG, blue: hairB) }
+
+    @AppStorage("hairStyleIndex") private var hairStyleIndex: Int = 0
+
+    // Shirt
+    @AppStorage("shirtR") private var shirtR: Double = 0.2
+    @AppStorage("shirtG") private var shirtG: Double = 0.6
+    @AppStorage("shirtB") private var shirtB: Double = 0.9
+    private var shirtColor: Color { Color(red: shirtR, green: shirtG, blue: shirtB) }
+    @AppStorage("hasShirt") private var hasShirt: Bool = true
+
+    // Pants
+    @AppStorage("pantsR") private var pantsR: Double = 0.1
+    @AppStorage("pantsG") private var pantsG: Double = 0.1
+    @AppStorage("pantsB") private var pantsB: Double = 0.1
+    private var pantsColor: Color { Color(red: pantsR, green: pantsG, blue: pantsB) }
+    @AppStorage("hasPants") private var hasPants: Bool = true
+
+    // Shoes
+    @AppStorage("shoesR") private var shoesR: Double = 0.0
+    @AppStorage("shoesG") private var shoesG: Double = 0.0
+    @AppStorage("shoesB") private var shoesB: Double = 0.0
+    private var shoesColor: Color { Color(red: shoesR, green: shoesG, blue: shoesB) }
+    @AppStorage("hasShoes") private var hasShoes: Bool = true
+    
+    
     var body: some View {
+        
+        
+        
         NavigationStack {
             ZStack {
                 // Background Gradient
@@ -108,7 +121,7 @@ struct Menu: View {
 
                         MenuNavItem(
                             title: "Stats",
-                            subtitle: "Player Analytics",
+                            subtitle: "Player Levels",
                             systemImage: "chart.bar.xaxis"
                         ) {
                             StatMenu()
@@ -122,8 +135,48 @@ struct Menu: View {
                             title: "Customize Player",
                             systemImage: "person.crop.circle.badge.plus"
                         ) {
-                            // TODO
+                            let json = makeLaunchConfigJSON(
+                                sceneName: "CharacterCustomizerScene",
+                                statHealth: statHealth,
+                                statStamina: statStamina,
+                                statStrength: statStrength,
+                                statMagic: statMagic,
+                                statIntellect: statIntellect,
+                                skin: skinColor,
+                                eye: eyeColor,
+                                hair: hairColor,
+                                hairStyleIndex: hairStyleIndex,
+                                shirt: shirtColor, hasShirt: hasShirt,
+                                pants: pantsColor, hasPants: hasPants,
+                                shoes: shoesColor, hasShoes: hasShoes
+                            )
+
+                            UnityManager.shared.showUnity(withConfig: json)
+
                         }
+                        MenuPlainButton(
+                            title: "Play",
+                            systemImage: "gamecontroller"
+                        ) {
+                            let json = makeLaunchConfigJSON(
+                                sceneName: "level 1",      // exact Unity scene name
+                                statHealth: statHealth,
+                                statStamina: statStamina,
+                                statStrength: statStrength,
+                                statMagic: statMagic,
+                                statIntellect: statIntellect,
+                                skin: skinColor,
+                                eye: eyeColor,
+                                hair: hairColor,
+                                hairStyleIndex: hairStyleIndex,
+                                shirt: shirtColor, hasShirt: hasShirt,
+                                pants: pantsColor, hasPants: hasPants,
+                                shoes: shoesColor, hasShoes: hasShoes
+                            )
+
+                            UnityManager.shared.showUnity(withConfig: json)
+                        }
+
 
                     }
 

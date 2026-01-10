@@ -193,6 +193,7 @@ class HealthManager: ObservableObject {
 
 // MARK: - Hour bucket + Page limiter (60 pages/hour)
 
+
 enum PageCategory: Hashable {
     case nonFiction
     case fiction
@@ -209,7 +210,31 @@ struct HourBucket: Equatable {
 final class PageLimiter: ObservableObject {
     private let maxPerHour = 60
 
+    // Per‑category persisted bucket + used
+    @AppStorage("pageLimiterNonFictionYear")  private var nfYear  = 0
+    @AppStorage("pageLimiterNonFictionMonth") private var nfMonth = 0
+    @AppStorage("pageLimiterNonFictionDay")   private var nfDay   = 0
+    @AppStorage("pageLimiterNonFictionHour")  private var nfHour  = 0
+    @AppStorage("pageLimiterNonFictionUsed")  private var nfUsed  = 0
+
+    @AppStorage("pageLimiterFictionYear")  private var fYear  = 0
+    @AppStorage("pageLimiterFictionMonth") private var fMonth = 0
+    @AppStorage("pageLimiterFictionDay")   private var fDay   = 0
+    @AppStorage("pageLimiterFictionHour")  private var fHour  = 0
+    @AppStorage("pageLimiterFictionUsed")  private var fUsed  = 0
+
+    @AppStorage("pageLimiterRelYear")  private var rYear  = 0
+    @AppStorage("pageLimiterRelMonth") private var rMonth = 0
+    @AppStorage("pageLimiterRelDay")   private var rDay   = 0
+    @AppStorage("pageLimiterRelHour")  private var rHour  = 0
+    @AppStorage("pageLimiterRelUsed")  private var rUsed  = 0
+
+    // In‑memory mirror (for convenience)
     private var storage: [PageCategory: (bucket: HourBucket, used: Int)] = [:]
+
+    init() {
+        loadFromAppStorage()
+    }
 
     private func bucket(for date: Date) -> HourBucket {
         let comps = Calendar.current.dateComponents([.year, .month, .day, .hour], from: date)
@@ -221,15 +246,49 @@ final class PageLimiter: ObservableObject {
         )
     }
 
+    // MARK: - AppStorage sync
+
+    private func loadFromAppStorage() {
+        storage[.nonFiction] = (
+            bucket: HourBucket(year: nfYear, month: nfMonth, day: nfDay, hour: nfHour),
+            used: nfUsed
+        )
+        storage[.fiction] = (
+            bucket: HourBucket(year: fYear, month: fMonth, day: fDay, hour: fHour),
+            used: fUsed
+        )
+        storage[.religious] = (
+            bucket: HourBucket(year: rYear, month: rMonth, day: rDay, hour: rHour),
+            used: rUsed
+        )
+    }
+
+    private func writeToAppStorage(for category: PageCategory, bucket: HourBucket, used: Int) {
+        switch category {
+        case .nonFiction:
+            nfYear = bucket.year; nfMonth = bucket.month; nfDay = bucket.day; nfHour = bucket.hour
+            nfUsed = used
+        case .fiction:
+            fYear = bucket.year; fMonth = bucket.month; fDay = bucket.day; fHour = bucket.hour
+            fUsed = used
+        case .religious:
+            rYear = bucket.year; rMonth = bucket.month; rDay = bucket.day; rHour = bucket.hour
+            rUsed = used
+        }
+    }
+
+    // MARK: - Core logic (unchanged behavior)
+
     private func normalize(_ category: PageCategory, now: Date = Date()) {
         let nowBucket = bucket(for: now)
-
         if let existing = storage[category] {
             if existing.bucket != nowBucket {
                 storage[category] = (bucket: nowBucket, used: 0)
+                writeToAppStorage(for: category, bucket: nowBucket, used: 0)
             }
         } else {
             storage[category] = (bucket: nowBucket, used: 0)
+            writeToAppStorage(for: category, bucket: nowBucket, used: 0)
         }
     }
 
@@ -251,8 +310,11 @@ final class PageLimiter: ObservableObject {
         if var entry = storage[category] {
             entry.used += count
             storage[category] = entry
+            writeToAppStorage(for: category, bucket: entry.bucket, used: entry.used)
         } else {
-            storage[category] = (bucket: bucket(for: now), used: count)
+            let b = bucket(for: now)
+            storage[category] = (bucket: b, used: count)
+            writeToAppStorage(for: category, bucket: b, used: count)
         }
     }
 }
@@ -261,7 +323,21 @@ final class PageLimiter: ObservableObject {
 
 final class LessonLimiter: ObservableObject {
     private let maxPerHour = 10
+
+    @AppStorage("lessonLimiterYear")  private var year  = 0
+    @AppStorage("lessonLimiterMonth") private var month = 0
+    @AppStorage("lessonLimiterDay")   private var day   = 0
+    @AppStorage("lessonLimiterHour")  private var hour  = 0
+    @AppStorage("lessonLimiterUsed")  private var usedStored = 0
+
     private var storage: (bucket: HourBucket, used: Int)?
+
+    init() {
+        storage = (
+            bucket: HourBucket(year: year, month: month, day: day, hour: hour),
+            used: usedStored
+        )
+    }
 
     private func bucket(for date: Date) -> HourBucket {
         let comps = Calendar.current.dateComponents([.year, .month, .day, .hour], from: date)
@@ -273,14 +349,26 @@ final class LessonLimiter: ObservableObject {
         )
     }
 
+    private func persist(_ entry: (bucket: HourBucket, used: Int)) {
+        year = entry.bucket.year
+        month = entry.bucket.month
+        day = entry.bucket.day
+        hour = entry.bucket.hour
+        usedStored = entry.used
+    }
+
     private func normalize(now: Date = Date()) {
         let nowBucket = bucket(for: now)
         if let existing = storage {
             if existing.bucket != nowBucket {
-                storage = (bucket: nowBucket, used: 0)
+                let entry = (bucket: nowBucket, used: 0)
+                storage = entry
+                persist(entry)
             }
         } else {
-            storage = (bucket: nowBucket, used: 0)
+            let entry = (bucket: nowBucket, used: 0)
+            storage = entry
+            persist(entry)
         }
     }
 
@@ -302,8 +390,11 @@ final class LessonLimiter: ObservableObject {
         if var entry = storage {
             entry.used += count
             storage = entry
+            persist(entry)
         } else {
-            storage = (bucket: bucket(for: now), used: count)
+            let entry = (bucket: bucket(for: now), used: count)
+            storage = entry
+            persist(entry)
         }
     }
 }
@@ -572,23 +663,6 @@ struct TrackerMenu: View {
                             goal: calInGoal,
                             step: 100
                         )
-
-                        // Optional: quick peek at computed stats
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text("Today’s RPG Stats (0–100)")
-                                .font(.headline)
-                            Text("Health: \(statHealth) • Stamina: \(statStamina) • Strength: \(statStrength)\nMagic: \(statMagic) • Intellect: \(statIntellect)")
-                                .font(.caption)
-                                .foregroundColor(.secondary)
-                        }
-                        .padding(14)
-                        .background(.ultraThinMaterial)
-                        .clipShape(RoundedRectangle(cornerRadius: 18))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 18)
-                                .stroke(.white.opacity(0.18), lineWidth: 1)
-                        )
-                        .shadow(radius: 6, y: 3)
                     }
                     .padding(.horizontal)
                     .padding(.bottom, 24)
@@ -732,7 +806,7 @@ struct PageTrackerRow: View {
                     .foregroundColor(.secondary)
             }
 
-            Text("Limit: 60 pages per hour (e.g. 6:00–6:59) • \(remainingThisHour) left this hour")
+            Text("Limit: 60 pages per hour • \(remainingThisHour) left this hour")
                 .font(.caption2)
                 .foregroundColor(.secondary)
 
@@ -834,7 +908,7 @@ struct LessonTrackerRow: View {
                     .foregroundColor(.secondary)
             }
 
-            Text("Limit: 10 lessons per hour (e.g. 6:00–6:59) • \(remainingThisHour) left this hour")
+            Text("Limit: 10 lessons per hour • \(remainingThisHour) left this hour")
                 .font(.caption2)
                 .foregroundColor(.secondary)
 

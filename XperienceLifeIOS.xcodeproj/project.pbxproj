@@ -6,8 +6,84 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		20AFAB722EF04E5A0073098B /* globalgamemanagers.assets.resS in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB632EF04E5A0073098B /* globalgamemanagers.assets.resS */; };
+		20AFAB732EF04E5A0073098B /* ScriptingAssemblies.json in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB6A2EF04E5A0073098B /* ScriptingAssemblies.json */; };
+		20AFAB742EF04E5A0073098B /* sharedassets2.assets.resS in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB702EF04E5A0073098B /* sharedassets2.assets.resS */; };
+		20AFAB752EF04E5A0073098B /* global-metadata.dat in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB552EF04E5A0073098B /* global-metadata.dat */; };
+		20AFAB762EF04E5A0073098B /* boot.config in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB602EF04E5A0073098B /* boot.config */; };
+		20AFAB772EF04E5A0073098B /* mscorlib.dll-resources.dat in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB5A2EF04E5A0073098B /* mscorlib.dll-resources.dat */; };
+		20AFAB782EF04E5A0073098B /* sharedassets1.assets in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB6D2EF04E5A0073098B /* sharedassets1.assets */; };
+		20AFAB792EF04E5A0073098B /* level0 in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB642EF04E5A0073098B /* level0 */; };
+		20AFAB7A2EF04E5A0073098B /* globalgamemanagers in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB612EF04E5A0073098B /* globalgamemanagers */; };
+		20AFAB7B2EF04E5A0073098B /* level2 in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB662EF04E5A0073098B /* level2 */; };
+		20AFAB7C2EF04E5A0073098B /* resources.assets in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB672EF04E5A0073098B /* resources.assets */; };
+		20AFAB7D2EF04E5A0073098B /* level1 in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB652EF04E5A0073098B /* level1 */; };
+		20AFAB7E2EF04E5A0073098B /* machine.config in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB572EF04E5A0073098B /* machine.config */; };
+		20AFAB7F2EF04E5A0073098B /* sharedassets0.assets.resS in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB6C2EF04E5A0073098B /* sharedassets0.assets.resS */; };
+		20AFAB802EF04E5A0073098B /* RuntimeInitializeOnLoads.json in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB692EF04E5A0073098B /* RuntimeInitializeOnLoads.json */; };
+		20AFAB812EF04E5A0073098B /* sharedassets2.assets in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB6F2EF04E5A0073098B /* sharedassets2.assets */; };
+		20AFAB822EF04E5A0073098B /* resources.assets.resS in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB682EF04E5A0073098B /* resources.assets.resS */; };
+		20AFAB832EF04E5A0073098B /* unity default resources in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB5D2EF04E5A0073098B /* unity default resources */; };
+		20AFAB842EF04E5A0073098B /* sharedassets0.assets in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB6B2EF04E5A0073098B /* sharedassets0.assets */; };
+		20AFAB852EF04E5A0073098B /* unity_builtin_extra in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB5E2EF04E5A0073098B /* unity_builtin_extra */; };
+		20AFAB862EF04E5A0073098B /* globalgamemanagers.assets in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB622EF04E5A0073098B /* globalgamemanagers.assets */; };
+		20AFAB872EF04E5A0073098B /* sharedassets1.assets.resS in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB6E2EF04E5A0073098B /* sharedassets1.assets.resS */; };
+		20AFAB892EF04E670073098B /* Data in Resources */ = {isa = PBXBuildFile; fileRef = 20AFAB882EF04E670073098B /* Data */; };
+		20AFAB8B2EF04E780073098B /* UnityFramework.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 20AFAB522EF04E4A0073098B /* UnityFramework.framework */; };
+		20AFAB8C2EF04E780073098B /* UnityFramework.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 20AFAB522EF04E4A0073098B /* UnityFramework.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		20AFAB512EF04E4A0073098B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 20AFAB442EF04E4A0073098B /* Unity-iPhone.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 9D25AB9D213FB47800354C27;
+			remoteInfo = UnityFramework;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		200CF2242EE988F0007FA22D /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				20AFAB8C2EF04E780073098B /* UnityFramework.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		202A1BB12EA88B3F005C7945 /* XperienceLifeIOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = XperienceLifeIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		20AFAB442EF04E4A0073098B /* Unity-iPhone.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = "Unity-iPhone.xcodeproj"; path = "../Build3/Unity-iPhone.xcodeproj"; sourceTree = SOURCE_ROOT; };
+		20AFAB552EF04E5A0073098B /* global-metadata.dat */ = {isa = PBXFileReference; lastKnownFileType = file; path = "global-metadata.dat"; sourceTree = "<group>"; };
+		20AFAB572EF04E5A0073098B /* machine.config */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = machine.config; sourceTree = "<group>"; };
+		20AFAB5A2EF04E5A0073098B /* mscorlib.dll-resources.dat */ = {isa = PBXFileReference; lastKnownFileType = file; path = "mscorlib.dll-resources.dat"; sourceTree = "<group>"; };
+		20AFAB5D2EF04E5A0073098B /* unity default resources */ = {isa = PBXFileReference; lastKnownFileType = file; path = "unity default resources"; sourceTree = "<group>"; };
+		20AFAB5E2EF04E5A0073098B /* unity_builtin_extra */ = {isa = PBXFileReference; lastKnownFileType = file; path = unity_builtin_extra; sourceTree = "<group>"; };
+		20AFAB602EF04E5A0073098B /* boot.config */ = {isa = PBXFileReference; lastKnownFileType = text; path = boot.config; sourceTree = "<group>"; };
+		20AFAB612EF04E5A0073098B /* globalgamemanagers */ = {isa = PBXFileReference; lastKnownFileType = file; path = globalgamemanagers; sourceTree = "<group>"; };
+		20AFAB622EF04E5A0073098B /* globalgamemanagers.assets */ = {isa = PBXFileReference; lastKnownFileType = file; path = globalgamemanagers.assets; sourceTree = "<group>"; };
+		20AFAB632EF04E5A0073098B /* globalgamemanagers.assets.resS */ = {isa = PBXFileReference; lastKnownFileType = file; path = globalgamemanagers.assets.resS; sourceTree = "<group>"; };
+		20AFAB642EF04E5A0073098B /* level0 */ = {isa = PBXFileReference; lastKnownFileType = file; path = level0; sourceTree = "<group>"; };
+		20AFAB652EF04E5A0073098B /* level1 */ = {isa = PBXFileReference; lastKnownFileType = file; path = level1; sourceTree = "<group>"; };
+		20AFAB662EF04E5A0073098B /* level2 */ = {isa = PBXFileReference; lastKnownFileType = file; path = level2; sourceTree = "<group>"; };
+		20AFAB672EF04E5A0073098B /* resources.assets */ = {isa = PBXFileReference; lastKnownFileType = file; path = resources.assets; sourceTree = "<group>"; };
+		20AFAB682EF04E5A0073098B /* resources.assets.resS */ = {isa = PBXFileReference; lastKnownFileType = file; path = resources.assets.resS; sourceTree = "<group>"; };
+		20AFAB692EF04E5A0073098B /* RuntimeInitializeOnLoads.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = RuntimeInitializeOnLoads.json; sourceTree = "<group>"; };
+		20AFAB6A2EF04E5A0073098B /* ScriptingAssemblies.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ScriptingAssemblies.json; sourceTree = "<group>"; };
+		20AFAB6B2EF04E5A0073098B /* sharedassets0.assets */ = {isa = PBXFileReference; lastKnownFileType = file; path = sharedassets0.assets; sourceTree = "<group>"; };
+		20AFAB6C2EF04E5A0073098B /* sharedassets0.assets.resS */ = {isa = PBXFileReference; lastKnownFileType = file; path = sharedassets0.assets.resS; sourceTree = "<group>"; };
+		20AFAB6D2EF04E5A0073098B /* sharedassets1.assets */ = {isa = PBXFileReference; lastKnownFileType = file; path = sharedassets1.assets; sourceTree = "<group>"; };
+		20AFAB6E2EF04E5A0073098B /* sharedassets1.assets.resS */ = {isa = PBXFileReference; lastKnownFileType = file; path = sharedassets1.assets.resS; sourceTree = "<group>"; };
+		20AFAB6F2EF04E5A0073098B /* sharedassets2.assets */ = {isa = PBXFileReference; lastKnownFileType = file; path = sharedassets2.assets; sourceTree = "<group>"; };
+		20AFAB702EF04E5A0073098B /* sharedassets2.assets.resS */ = {isa = PBXFileReference; lastKnownFileType = file; path = sharedassets2.assets.resS; sourceTree = "<group>"; };
+		20AFAB882EF04E670073098B /* Data */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Data; path = ../Build3/Data; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -23,6 +99,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				20AFAB8B2EF04E780073098B /* UnityFramework.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -32,7 +109,11 @@
 		202A1BA82EA88B3F005C7945 = {
 			isa = PBXGroup;
 			children = (
+				20AFAB882EF04E670073098B /* Data */,
+				20AFAB712EF04E5A0073098B /* Data 3 */,
+				20AFAB442EF04E4A0073098B /* Unity-iPhone.xcodeproj */,
 				202A1BB32EA88B3F005C7945 /* XperienceLifeIOS */,
+				20AFAB8A2EF04E780073098B /* Frameworks */,
 				202A1BB22EA88B3F005C7945 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -45,6 +126,98 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		20AFAB472EF04E4A0073098B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				20AFAB522EF04E4A0073098B /* UnityFramework.framework */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		20AFAB562EF04E5A0073098B /* Metadata */ = {
+			isa = PBXGroup;
+			children = (
+				20AFAB552EF04E5A0073098B /* global-metadata.dat */,
+			);
+			path = Metadata;
+			sourceTree = "<group>";
+		};
+		20AFAB582EF04E5A0073098B /* 4.0 */ = {
+			isa = PBXGroup;
+			children = (
+				20AFAB572EF04E5A0073098B /* machine.config */,
+			);
+			path = 4.0;
+			sourceTree = "<group>";
+		};
+		20AFAB592EF04E5A0073098B /* mono */ = {
+			isa = PBXGroup;
+			children = (
+				20AFAB582EF04E5A0073098B /* 4.0 */,
+			);
+			path = mono;
+			sourceTree = "<group>";
+		};
+		20AFAB5B2EF04E5A0073098B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				20AFAB5A2EF04E5A0073098B /* mscorlib.dll-resources.dat */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		20AFAB5C2EF04E5A0073098B /* Managed */ = {
+			isa = PBXGroup;
+			children = (
+				20AFAB562EF04E5A0073098B /* Metadata */,
+				20AFAB592EF04E5A0073098B /* mono */,
+				20AFAB5B2EF04E5A0073098B /* Resources */,
+			);
+			path = Managed;
+			sourceTree = "<group>";
+		};
+		20AFAB5F2EF04E5A0073098B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				20AFAB5D2EF04E5A0073098B /* unity default resources */,
+				20AFAB5E2EF04E5A0073098B /* unity_builtin_extra */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		20AFAB712EF04E5A0073098B /* Data 3 */ = {
+			isa = PBXGroup;
+			children = (
+				20AFAB5C2EF04E5A0073098B /* Managed */,
+				20AFAB5F2EF04E5A0073098B /* Resources */,
+				20AFAB602EF04E5A0073098B /* boot.config */,
+				20AFAB612EF04E5A0073098B /* globalgamemanagers */,
+				20AFAB622EF04E5A0073098B /* globalgamemanagers.assets */,
+				20AFAB632EF04E5A0073098B /* globalgamemanagers.assets.resS */,
+				20AFAB642EF04E5A0073098B /* level0 */,
+				20AFAB652EF04E5A0073098B /* level1 */,
+				20AFAB662EF04E5A0073098B /* level2 */,
+				20AFAB672EF04E5A0073098B /* resources.assets */,
+				20AFAB682EF04E5A0073098B /* resources.assets.resS */,
+				20AFAB692EF04E5A0073098B /* RuntimeInitializeOnLoads.json */,
+				20AFAB6A2EF04E5A0073098B /* ScriptingAssemblies.json */,
+				20AFAB6B2EF04E5A0073098B /* sharedassets0.assets */,
+				20AFAB6C2EF04E5A0073098B /* sharedassets0.assets.resS */,
+				20AFAB6D2EF04E5A0073098B /* sharedassets1.assets */,
+				20AFAB6E2EF04E5A0073098B /* sharedassets1.assets.resS */,
+				20AFAB6F2EF04E5A0073098B /* sharedassets2.assets */,
+				20AFAB702EF04E5A0073098B /* sharedassets2.assets.resS */,
+			);
+			path = "Data 3";
+			sourceTree = "<group>";
+		};
+		20AFAB8A2EF04E780073098B /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -55,6 +228,7 @@
 				202A1BAD2EA88B3F005C7945 /* Sources */,
 				202A1BAE2EA88B3F005C7945 /* Frameworks */,
 				202A1BAF2EA88B3F005C7945 /* Resources */,
+				200CF2242EE988F0007FA22D /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -82,6 +256,7 @@
 				TargetAttributes = {
 					202A1BB02EA88B3F005C7945 = {
 						CreatedOnToolsVersion = 26.0.1;
+						LastSwiftMigration = 2610;
 					};
 				};
 			};
@@ -97,6 +272,12 @@
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 202A1BB22EA88B3F005C7945 /* Products */;
 			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = 20AFAB472EF04E4A0073098B /* Products */;
+					ProjectRef = 20AFAB442EF04E4A0073098B /* Unity-iPhone.xcodeproj */;
+				},
+			);
 			projectRoot = "";
 			targets = (
 				202A1BB02EA88B3F005C7945 /* XperienceLifeIOS */,
@@ -104,11 +285,44 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXReferenceProxy section */
+		20AFAB522EF04E4A0073098B /* UnityFramework.framework */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			path = UnityFramework.framework;
+			remoteRef = 20AFAB512EF04E4A0073098B /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXReferenceProxy section */
+
 /* Begin PBXResourcesBuildPhase section */
 		202A1BAF2EA88B3F005C7945 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				20AFAB892EF04E670073098B /* Data in Resources */,
+				20AFAB722EF04E5A0073098B /* globalgamemanagers.assets.resS in Resources */,
+				20AFAB732EF04E5A0073098B /* ScriptingAssemblies.json in Resources */,
+				20AFAB742EF04E5A0073098B /* sharedassets2.assets.resS in Resources */,
+				20AFAB752EF04E5A0073098B /* global-metadata.dat in Resources */,
+				20AFAB762EF04E5A0073098B /* boot.config in Resources */,
+				20AFAB772EF04E5A0073098B /* mscorlib.dll-resources.dat in Resources */,
+				20AFAB782EF04E5A0073098B /* sharedassets1.assets in Resources */,
+				20AFAB792EF04E5A0073098B /* level0 in Resources */,
+				20AFAB7A2EF04E5A0073098B /* globalgamemanagers in Resources */,
+				20AFAB7B2EF04E5A0073098B /* level2 in Resources */,
+				20AFAB7C2EF04E5A0073098B /* resources.assets in Resources */,
+				20AFAB7D2EF04E5A0073098B /* level1 in Resources */,
+				20AFAB7E2EF04E5A0073098B /* machine.config in Resources */,
+				20AFAB7F2EF04E5A0073098B /* sharedassets0.assets.resS in Resources */,
+				20AFAB802EF04E5A0073098B /* RuntimeInitializeOnLoads.json in Resources */,
+				20AFAB812EF04E5A0073098B /* sharedassets2.assets in Resources */,
+				20AFAB822EF04E5A0073098B /* resources.assets.resS in Resources */,
+				20AFAB832EF04E5A0073098B /* unity default resources in Resources */,
+				20AFAB842EF04E5A0073098B /* sharedassets0.assets in Resources */,
+				20AFAB852EF04E5A0073098B /* unity_builtin_extra in Resources */,
+				20AFAB862EF04E5A0073098B /* globalgamemanagers.assets in Resources */,
+				20AFAB872EF04E5A0073098B /* sharedassets1.assets.resS in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -249,9 +463,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = XperienceLifeIOS/XperienceLifeIOS.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = 77W5Z463P5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -268,12 +484,14 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				"OTHER_LDFLAGS[arch=*]" = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = com.jloganoroark.XperienceLifeIOS;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -285,9 +503,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = XperienceLifeIOS/XperienceLifeIOS.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = 77W5Z463P5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -304,6 +524,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				"OTHER_LDFLAGS[arch=*]" = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = com.jloganoroark.XperienceLifeIOS;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;

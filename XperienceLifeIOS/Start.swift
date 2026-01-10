@@ -62,7 +62,7 @@ struct Start: View {
                     Spacer()
 
                     // Footer
-                    Text("Powered by Xperience Life")
+                    Text("A Project by Logan O'Roark Hendrix College")
                         .font(.caption)
                         .foregroundColor(.white.opacity(0.7))
                         .padding(.bottom, 12)

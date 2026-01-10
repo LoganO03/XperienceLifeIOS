@@ -340,7 +340,7 @@ struct StatMenu: View {
                         .foregroundColor(.white)
                         .shadow(radius: 10)
 
-                    Text("RuneScape-style levels powered by your real-world XP.\nStats never reset — they only go up.")
+                    Text("Your In-game Stats")
                         .font(.caption)
                         .foregroundColor(.white.opacity(0.9))
                         .multilineTextAlignment(.center)
@@ -375,32 +375,6 @@ struct StatMenu: View {
                         icon: "brain.head.profile"
                     )
                 }
-
-                // Quick info about what gives what XP
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("XP Sources")
-                        .font(.headline)
-                        .foregroundColor(.white)
-
-                    Text("""
-                         • Stamina: Steps (goal bonus at \(stepsGoal))
-                         • Strength: Exercise minutes (goal bonus at \(exerciseGoal) min)
-                         • Health: Sleep hours, Calories burned, Calories eaten (with penalties if far over goal)
-                         • Intellect: Non-fiction pages, Language lessons
-                         • Magic: Fiction pages, Religious pages, Meditation time
-                         """)
-                        .font(.caption)
-                        .foregroundColor(.white.opacity(0.9))
-                }
-                .padding()
-                .background(.ultraThinMaterial)
-                .clipShape(RoundedRectangle(cornerRadius: 18))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 18)
-                        .stroke(.white.opacity(0.18), lineWidth: 1)
-                )
-                .shadow(radius: 6, y: 3)
-
                 // Sync button
                 Button {
                     syncFromTracker()
