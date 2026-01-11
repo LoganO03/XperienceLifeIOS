@@ -10,7 +10,6 @@ struct Start: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                // Background gradient (same vibe as Menu/Tracker)
                 LinearGradient(
                     gradient: Gradient(stops: [
                         .init(color: .limeGreen, location: 0.0),
@@ -32,10 +31,7 @@ struct Start: View {
                         .scaledToFit()
                         .frame(maxWidth: 500)
                         .shadow(radius: 16, y: 8)
-
-                    // Title + subtitle
                    
-
                     // Start button
                     NavigationLink {
                         Menu()

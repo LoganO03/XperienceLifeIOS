@@ -14,7 +14,6 @@ class HealthManager: ObservableObject {
     @Published var sleepHoursLastNight: Int = 0        // hours (rounded)
 
     @Published var lastHealthUpdate: Date? = nil
-    /// nil = not decided yet, true = granted, false = denied or unavailable
     @Published var hasHealthPermission: Bool? = nil
 
     init() {
@@ -491,12 +490,6 @@ struct TrackerMenu: View {
         return clamp01(Double(current) / Double(goal))
     }
 
-    /// Map real-world trackers → RPG stats
-    /// - Health      ← Calories burned
-    /// - Stamina     ← Steps + Sleep
-    /// - Strength    ← Exercise time
-    /// - Magic       ← Fiction pages + Religious pages + Meditation
-    /// - Intellect   ← Non-fiction pages + Language lessons
     private func recalcStats() {
         // Health: calories burned
         let healthP = progress(current: healthManager.activeEnergyBurnedToday,
@@ -533,7 +526,6 @@ struct TrackerMenu: View {
 
     var body: some View {
         ZStack {
-            // Background Gradient (top → bottom)
             LinearGradient(
                 gradient: Gradient(stops: [
                     .init(color: .limeGreen, location: 0.0),

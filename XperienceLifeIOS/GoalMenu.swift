@@ -53,7 +53,6 @@ struct GoalMenu: View {
 
     var body: some View {
         ZStack {
-            // 🌈 Background Gradient (top → bottom)
             LinearGradient(
                 gradient: Gradient(stops: [
                     .init(color: .limeGreen, location: 0.0),
@@ -134,7 +133,6 @@ struct GoalMenu: View {
             }
             .padding(.horizontal)
 
-            // Optional: Dim background while editing to reinforce "locked" state
             if editingGoalID != nil {
                 Color.black.opacity(0.15)
                     .ignoresSafeArea()

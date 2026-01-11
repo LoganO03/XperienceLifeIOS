@@ -8,7 +8,6 @@ final class UnityManager: NSObject {
     private var isRunning = false
     private var launchOptions: [UIApplication.LaunchOptionsKey: Any]?
 
-    // Keep a reference to your main app window so we can restore it
     private weak var hostMainWindow: UIWindow?
 
     private override init() {
@@ -36,7 +35,7 @@ final class UnityManager: NSObject {
             let frameworkPath = Bundle.main.privateFrameworksPath?.appending("/UnityFramework.framework"),
             let bundle = Bundle(path: frameworkPath)
         else {
-            print("❌ UnityFramework not found in bundle.")
+            print("UnityFramework not found in bundle.")
             return nil
         }
 
@@ -45,14 +44,12 @@ final class UnityManager: NSObject {
         }
 
         guard let frameworkClass = bundle.principalClass as? UnityFramework.Type else {
-            print("❌ Could not load UnityFramework principal class.")
+            print("Could not load UnityFramework principal class.")
             return nil
         }
 
         let ufwInstance = frameworkClass.getInstance()
 
-        // In many UAAL setups you can skip setExecuteHeader; if you re‑enable it,
-        // ensure _mh_execute_header is correctly declared via Obj‑C.
         self.ufw = ufwInstance
         return ufwInstance
     }
@@ -138,9 +135,7 @@ final class UnityManager: NSObject {
 
 extension UnityManager: UnityFrameworkListener {
     func unityDidUnload(_ notification: Notification!) {
-        print("✅ unityDidUnload called")
-        // Unity has called Application.Unload()
-        // Clean up our reference and bring native UI back
+        print(" unityDidUnload called")
         ufw?.unregisterFrameworkListener(self)
         ufw = nil
         isRunning = false
@@ -148,6 +143,6 @@ extension UnityManager: UnityFrameworkListener {
     }
 
     func unityDidQuit(_ notification: Notification!) {
-        print("⚠️ unityDidQuit called")
+        print(" unityDidQuit called")
     }
 }

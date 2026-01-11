@@ -159,7 +159,7 @@ struct Menu: View {
                             systemImage: "gamecontroller"
                         ) {
                             let json = makeLaunchConfigJSON(
-                                sceneName: "level 1",      // exact Unity scene name
+                                sceneName: "level 1",
                                 statHealth: statHealth,
                                 statStamina: statStamina,
                                 statStrength: statStrength,

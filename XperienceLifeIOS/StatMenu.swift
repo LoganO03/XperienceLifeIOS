@@ -59,7 +59,7 @@ struct StatMenu: View {
     @AppStorage("calIn")        private var calInGoal = 1800
     @AppStorage("sleep")        private var sleepGoal = 8
 
-    // ---------- XP POOLS (NEVER RESET UNLESS YOU ADD A RESET BUTTON) ----------
+    // ---------- XP POOLS  ----------
 
     @AppStorage("xpHealth")    private var xpHealth = 0
     @AppStorage("xpStamina")   private var xpStamina = 0
@@ -67,7 +67,7 @@ struct StatMenu: View {
     @AppStorage("xpMagic")     private var xpMagic = 0
     @AppStorage("xpIntellect") private var xpIntellect = 0
 
-    // ---------- LEVELS DERIVED FROM XP (USED BY GAME / UNITY) ----------
+    // ---------- LEVELS DERIVED FROM XP ----------
 
     @AppStorage("statHealth")    private var statHealth = 1
     @AppStorage("statStamina")   private var statStamina = 1
@@ -103,7 +103,6 @@ struct StatMenu: View {
         xpIntellect = max(0, xpIntellect)
     }
 
-    /// Recompute ALL stat levels from their XP using RuneScape-style curve
     private func recalcLevels() {
         statHealth    = levelFromXP(xpHealth)
         statStamina   = levelFromXP(xpStamina)
@@ -112,8 +111,6 @@ struct StatMenu: View {
         statIntellect = levelFromXP(xpIntellect)
     }
 
-    /// Handles possible resets (value dropping), so XP never goes down.
-    /// If current < last → treat last as 0 (i.e., new day or reset).
     private func deltaWithResetHandling(current: Int, last: inout Int) -> Int {
         if current < last {
             last = 0
@@ -122,8 +119,7 @@ struct StatMenu: View {
         last = current
         return delta
     }
-
-    /// Adjust old value for goal-detection when there's a reset
+    
     private func adjustedOldForGoals(old: Int, current: Int) -> Int {
         if current < old {
             return 0
@@ -131,20 +127,7 @@ struct StatMenu: View {
         return old
     }
 
-    /// XP System Mapping:
-    ///
-    /// - Steps           → Stamina XP
-    /// - Exercise (min)  → Strength XP
-    /// - Sleep (hours)   → Health XP
-    /// - Calories Out    → Health XP
-    /// - Calories In     → Health XP (positive up to goal+100, negative beyond)
-    /// - Non-Fic pages   → Intellect XP
-    /// - Lang lessons    → Intellect XP
-    /// - Fic pages       → Magic XP
-    /// - Religious pages → Magic XP
-    /// - Meditation (min)→ Magic XP
-    ///
-    /// Plus goal bonuses for hitting daily goals.
+
     private func syncFromTracker() {
         // --------- 1) Grab current values ---------
 
@@ -162,8 +145,6 @@ struct StatMenu: View {
         let currentLang   = trackedLang
         let currentCalIn  = trackedCalIn
 
-        // --------- 2) Capture "old" values for goals (before we mutate last*) ---------
-
         let oldSteps    = lastStepsToday
         let oldCalsOut  = lastActiveEnergyToday
         let oldExercise = lastExerciseMinutesToday
@@ -176,7 +157,7 @@ struct StatMenu: View {
         let oldLang   = lastTrackedLang
         let oldCalIn  = lastTrackedCalIn
 
-        // Adjusted old values for goal crossing (handle resets)
+        // Adjusted old values for goal crossing
         let oldStepsForGoals    = adjustedOldForGoals(old: oldSteps,    current: currentSteps)
         let oldCalsOutForGoals  = adjustedOldForGoals(old: oldCalsOut,  current: currentCalsOut)
         let oldExerciseForGoals = adjustedOldForGoals(old: oldExercise, current: currentExerciseMin)
@@ -189,7 +170,6 @@ struct StatMenu: View {
         let oldLangForGoals   = adjustedOldForGoals(old: oldLang,   current: currentLang)
         let oldCalInForGoals  = adjustedOldForGoals(old: oldCalIn,  current: currentCalIn)
 
-        // --------- 3) Compute deltas (with reset handling) ---------
 
         let deltaSteps       = deltaWithResetHandling(current: currentSteps,       last: &lastStepsToday)
         let deltaCalsOut     = deltaWithResetHandling(current: currentCalsOut,     last: &lastActiveEnergyToday)
@@ -201,9 +181,6 @@ struct StatMenu: View {
         let deltaRel    = deltaWithResetHandling(current: currentRel,    last: &lastTrackedRel)
         let deltaMed    = deltaWithResetHandling(current: currentMed,    last: &lastTrackedMed)
         let deltaLang   = deltaWithResetHandling(current: currentLang,   last: &lastTrackedLang)
-        // Calories in gets special handling, so we won't use deltaWithResetHandling for lastTrackedCalIn here.
-
-        // --------- 4) Base XP gains ---------
 
         // STAMINA: Steps → 1 XP per 10 steps
         xpStamina += deltaSteps / 10
@@ -254,7 +231,7 @@ struct StatMenu: View {
         // MAGIC: Meditation minutes → 5 XP per minute
         xpMagic += deltaMed * 5
 
-        // --------- 5) Goal bonuses (trigger when crossing goal threshold) ---------
+        // --------- Goal bonuses (trigger when crossing goal threshold) ---------
         //
         // pattern:
         // if old < goal && current >= goal { xpStat += bonus }
